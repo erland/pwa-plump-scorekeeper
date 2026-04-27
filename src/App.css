@@ -395,3 +395,210 @@ button:disabled {
   font-weight: 700;
   padding: 0.75rem 1rem;
 }
+
+/* Step 13 responsive layout refinements */
+.app-shell {
+  align-items: start;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: min(100%, 56rem);
+}
+
+.setup-screen,
+.game-screen,
+.hero {
+  width: min(100%, 64rem);
+}
+
+.game-screen,
+.setup-screen {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.screen-heading {
+  margin-bottom: 0;
+}
+
+.setup-section {
+  min-width: 0;
+}
+
+.game-dashboard {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.summary-panel,
+.history-section {
+  min-width: 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 1rem;
+}
+
+.score-table {
+  min-width: 32rem;
+}
+
+.round-history-list {
+  max-height: min(28rem, 55vh);
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+
+.round-history-card ul {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (min-width: 900px) {
+  .game-dashboard {
+    grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.75fr);
+  }
+
+  .game-dashboard .setup-section {
+    margin-top: 0;
+  }
+
+  .value-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-value-row {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1180px) {
+  .setup-screen,
+  .game-screen {
+    width: min(100%, 72rem);
+  }
+
+  .setup-screen .settings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .history-section {
+    margin-top: 2rem;
+  }
+
+  .round-history-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .app-shell {
+    place-items: start stretch;
+  }
+
+  .app-actions {
+    position: static;
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .app-actions button {
+    flex: 1 1 11rem;
+  }
+
+  .setup-screen,
+  .game-screen,
+  .hero {
+    border-radius: 1.25rem;
+  }
+
+  .settings-grid,
+  .player-row,
+  .value-row {
+    grid-template-columns: 1fr;
+  }
+
+  .value-list {
+    grid-template-columns: 1fr;
+  }
+
+  .value-row input {
+    text-align: left;
+  }
+
+  .row-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row-actions button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 14vw, 3rem);
+  }
+
+  .setup-screen,
+  .game-screen,
+  .hero {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  button,
+  input,
+  select {
+    min-height: 2.75rem;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .danger-button,
+  .row-actions button {
+    width: 100%;
+  }
+
+  .score-table {
+    min-width: 28rem;
+  }
+
+  .round-history-list {
+    max-height: 18rem;
+  }
+
+  .dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-shell {
+    padding-block: 0.75rem;
+  }
+
+  .round-history-list {
+    max-height: 14rem;
+  }
+}
+

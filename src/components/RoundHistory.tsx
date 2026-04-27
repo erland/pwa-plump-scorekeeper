@@ -13,7 +13,7 @@ export default function RoundHistory({
   messages,
 }: RoundHistoryProps) {
   return (
-    <section className="setup-section" aria-labelledby="round-history-title">
+    <section className="setup-section history-section" aria-labelledby="round-history-title">
       <div className="section-heading">
         <h2 id="round-history-title">{messages.navigation.history}</h2>
       </div>

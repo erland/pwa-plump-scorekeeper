@@ -83,6 +83,21 @@ describe('RoundSummaryScreen', () => {
     expect(within(history).getByText(/bid 2, tricks 2/i)).toBeInTheDocument();
   });
 
+
+  it('exposes responsive layout containers for summary, scoreboard, and history', () => {
+    const { container } = render(
+      <RoundSummaryScreen
+        game={createSummaryGame()}
+        messages={messages}
+        onContinue={vi.fn()}
+      />,
+    );
+
+    expect(container.querySelector('.game-dashboard')).toBeInTheDocument();
+    expect(container.querySelectorAll('.table-scroll')).toHaveLength(2);
+    expect(container.querySelector('.history-section')).toBeInTheDocument();
+  });
+
   it('continues to the next round bidding draft', async () => {
     const user = userEvent.setup();
     const onContinue = vi.fn();

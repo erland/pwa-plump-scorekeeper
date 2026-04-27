@@ -50,42 +50,46 @@ export default function RoundSummaryScreen({
         </p>
       </div>
 
-      <section className="setup-section" aria-labelledby="latest-round-title">
-        <div className="section-heading">
-          <h2 id="latest-round-title">
-            {messages.summary.roundTitle} {latestRound.roundNumber}
-          </h2>
-        </div>
+      <div className="game-dashboard">
+        <section className="setup-section summary-panel" aria-labelledby="latest-round-title">
+          <div className="section-heading">
+            <h2 id="latest-round-title">
+              {messages.summary.roundTitle} {latestRound.roundNumber}
+            </h2>
+          </div>
 
-        <table className="score-table">
-          <thead>
-            <tr>
-              <th scope="col">{messages.scoreboard.player}</th>
-              <th scope="col">{messages.summary.bid}</th>
-              <th scope="col">{messages.summary.tricks}</th>
-              <th scope="col">{messages.scoreboard.roundScore}</th>
-              <th scope="col">{messages.scoreboard.totalScore}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {game.players.map((player) => (
-              <tr key={player.id}>
-                <td>{player.name}</td>
-                <td>{latestRound.bids[player.id] ?? '—'}</td>
-                <td>{latestRound.tricks[player.id] ?? '—'}</td>
-                <td>{latestRound.scores[player.id] ?? 0}</td>
-                <td>{totals[player.id] ?? 0}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+          <div className="table-scroll" role="region" aria-labelledby="latest-round-title">
+            <table className="score-table">
+              <thead>
+                <tr>
+                  <th scope="col">{messages.scoreboard.player}</th>
+                  <th scope="col">{messages.summary.bid}</th>
+                  <th scope="col">{messages.summary.tricks}</th>
+                  <th scope="col">{messages.scoreboard.roundScore}</th>
+                  <th scope="col">{messages.scoreboard.totalScore}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {game.players.map((player) => (
+                  <tr key={player.id}>
+                    <td>{player.name}</td>
+                    <td>{latestRound.bids[player.id] ?? '—'}</td>
+                    <td>{latestRound.tricks[player.id] ?? '—'}</td>
+                    <td>{latestRound.scores[player.id] ?? 0}</td>
+                    <td>{totals[player.id] ?? 0}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <Scoreboard
-        players={game.players}
-        completedRounds={game.completedRounds}
-        messages={messages}
-      />
+        <Scoreboard
+          players={game.players}
+          completedRounds={game.completedRounds}
+          messages={messages}
+        />
+      </div>
 
       <RoundHistory
         players={game.players}

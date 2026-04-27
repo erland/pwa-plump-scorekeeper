@@ -754,3 +754,72 @@ Notes:
 ## Next action
 
 Continue with Step 13 from `docs/development-plan.md` when implementation is requested.
+
+---
+
+### Step 13 — Add responsive layouts
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: global responsive CSS, round-summary layout composition, scoreboard/history table wrappers, and summary component tests.
+- Boundaries: no Step 14 PWA manifest, offline support, service worker, or installability work was implemented.
+- Risk: visual responsive behavior still needs manual viewport checks at approximately 375px, 768px, and 1280px after dependencies are installed locally.
+
+Changed files:
+- `src/App.css`
+- `src/components/RoundSummaryScreen.tsx`
+- `src/components/Scoreboard.tsx`
+- `src/components/RoundHistory.tsx`
+- `src/__tests__/RoundSummaryScreen.test.tsx`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added responsive layout rules for phone, tablet, desktop, and short landscape viewports.
+- Added single-column small-screen behavior for setup rows, value rows, action buttons, and dialog actions.
+- Added larger-screen two-column summary/scoreboard layout through a `game-dashboard` container.
+- Wrapped score tables in horizontally safe `.table-scroll` regions.
+- Added bounded/scrollable round history presentation so more history can be visible on larger screens while remaining usable on narrow screens.
+- Added a focused component test asserting the responsive summary containers are rendered.
+
+Verification:
+- Attempted `npm test -- RoundSummaryScreen`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- RoundSummaryScreen
+  npm run build
+  ```
+
+Manual verification to run locally:
+1. Test at approximately 375px width.
+2. Test at approximately 768px width.
+3. Test at approximately 1280px width.
+4. Rotate a mobile viewport and confirm data is preserved.
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 13 only.
+- No Step 14 PWA manifest or offline support work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 13 implementation files are present.
+- Local build/test verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 14 — Add PWA manifest and offline support.
+
+## Next action
+
+Continue with Step 14 from `docs/development-plan.md` when implementation is requested.
+

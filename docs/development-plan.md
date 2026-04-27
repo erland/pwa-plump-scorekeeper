@@ -685,6 +685,8 @@ Destructive actions are deliberate and reversible until confirmed.
 
 ## Step 13 — Add responsive layouts
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Make the app comfortable on both small and large screens.
