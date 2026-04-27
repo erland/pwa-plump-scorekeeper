@@ -91,12 +91,22 @@ describe('ResultEntryScreen', () => {
 
     expect(onSaveRound).toHaveBeenCalledWith(
       expect.objectContaining({
-        currentRound: expect.objectContaining({
-          tricks: {
-            'player-1': 1,
-            'player-2': 2,
-          },
-        }),
+        phase: 'round-summary',
+        currentRound: null,
+        completedRounds: [
+          expect.objectContaining({
+            roundNumber: 1,
+            cards: 3,
+            tricks: {
+              'player-1': 1,
+              'player-2': 2,
+            },
+            scores: {
+              'player-1': 11,
+              'player-2': 20,
+            },
+          }),
+        ],
       }),
     );
   });

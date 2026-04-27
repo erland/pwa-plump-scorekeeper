@@ -1,6 +1,7 @@
 import { FormEvent, useMemo, useState } from 'react';
 import type { Game, PlayerValues } from '../domain/gameTypes';
 import { scoreRound } from '../domain/scoring';
+import { completeCurrentRound } from '../domain/totals';
 import { validateCurrentRoundTricks } from '../domain/validation';
 import type { MessageCatalog } from '../localization/messages';
 
@@ -125,13 +126,7 @@ export default function ResultEntryScreen({
       return;
     }
 
-    onSaveRound({
-      ...game,
-      currentRound: {
-        ...currentRound,
-        tricks,
-      },
-    });
+    onSaveRound(completeCurrentRound(game, tricks as PlayerValues<number>));
   }
 
   return (

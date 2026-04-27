@@ -515,6 +515,8 @@ The app prevents invalid trick totals and calculates preview scores correctly.
 
 ## Step 9 — Complete rounds and calculate totals
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Persist completed round data in app state and calculate running totals.

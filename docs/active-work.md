@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 9 — Complete rounds and calculate totals
+- Step 10 — Build round summary, scoreboard, and history
 
 ## Supported work types
 

@@ -487,3 +487,65 @@ Notes:
 
 Continue with Step 9 from `docs/development-plan.md` when implementation is requested.
 
+---
+
+### Step 9 — Complete rounds and calculate totals
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/domain/totals.ts`, `src/components/ResultEntryScreen.tsx`, result-entry UI tests, totals unit tests, and progress documentation.
+- Boundaries: no Step 10 round-summary screen, scoreboard component, round history UI, or continue-to-next-round behavior was implemented.
+- Risk: the generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/domain/totals.ts`
+- `src/components/ResultEntryScreen.tsx`
+- `src/__tests__/totals.test.ts`
+- `src/__tests__/ResultEntryScreen.test.tsx`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added domain helpers to calculate per-player round scores from bids and tricks.
+- Added completed-round creation that converts a validated current-round draft into immutable completed-round history data.
+- Added running-total calculation across completed rounds.
+- Added `completeCurrentRound` transition logic that appends the completed round, clears `currentRound`, and moves the game to `round-summary`.
+- Updated result-entry save behavior to persist a completed round instead of only saving the trick draft.
+- Added unit tests for score calculation, completed-round creation, running totals, round completion state transition, and missing-value guarding.
+- Updated result-entry UI test expectations for the new completed-round transition.
+
+Verification:
+- Attempted `npm test -- totals`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- totals
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 9 only.
+- No Step 10 round summary, scoreboard, history, or next-round continuation UI was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 9 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 10 — Build round summary, scoreboard, and history.
+
+## Next action
+
+Continue with Step 10 from `docs/development-plan.md` when implementation is requested.
+
