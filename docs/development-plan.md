@@ -255,6 +255,8 @@ The family scoring rule is deterministic and covered by tests.
 
 ## Step 3 — Add round sequence generation
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Generate the configured list of rounds for a game.
