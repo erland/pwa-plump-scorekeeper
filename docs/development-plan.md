@@ -208,6 +208,8 @@ The app starts locally, builds successfully, and has a working empty test suite.
 
 ## Step 2 — Add domain types and family scoring rule
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Implement the core domain types and the required family scoring rule.
