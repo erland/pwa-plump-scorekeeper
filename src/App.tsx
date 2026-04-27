@@ -1,13 +1,14 @@
+import { useMessages } from './localization/useMessages';
+
 export default function App() {
+  const { language, messages } = useMessages();
+
   return (
-    <main className="app-shell">
+    <main className="app-shell" lang={language}>
       <section className="hero" aria-labelledby="app-title">
-        <p className="eyebrow">Offline scorekeeping for Plump</p>
-        <h1 id="app-title">Plump Scorekeeper</h1>
-        <p className="intro">
-          Set up players, record bids and tricks, and keep the table focused on
-          the game.
-        </p>
+        <p className="eyebrow">{messages.app.eyebrow}</p>
+        <h1 id="app-title">{messages.app.title}</h1>
+        <p className="intro">{messages.app.intro}</p>
       </section>
     </main>
   );

@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 3 from `docs/development-plan.md` has been implemented.
+Step 5 from `docs/development-plan.md` has been implemented, pending local dependency install verification.
 
 ## Active work
 
@@ -10,7 +10,7 @@ Step 3 from `docs/development-plan.md` has been implemented.
 - Team profile: general-feature-delivery
 - Active plan: docs/development-plan.md
 - Status: In progress
-- Implementation status: Step 3 implemented, pending local dependency install verification
+- Implementation status: Step 5 implemented, pending local dependency install verification
 
 ## Step history
 
@@ -239,6 +239,64 @@ Notes:
 - `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
 - The next incomplete step is Step 5 — Add localization foundation.
 
+
+---
+
+### Step 5 — Add localization foundation
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/localization/` language and message catalog files, the starter `App` component, and language detection tests.
+- Boundaries: no setup screen, bidding screen, result-entry screen, persistence, totals, PWA, or responsive layout work was added because those belong to later plan steps.
+- Risk: generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/localization/language.ts`
+- `src/localization/messages.ts`
+- `src/localization/useMessages.ts`
+- `src/App.tsx`
+- `src/__tests__/language.test.ts`
+- `docs/development-plan.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added a supported-language model for English and Swedish.
+- Added browser/device language detection that selects Swedish for `sv` language tags and defaults all other languages to English.
+- Added English and Swedish message catalogs for app shell text, navigation, setup, bidding, result entry, scoreboard, validation, confirmation, and empty states.
+- Added a `useMessages` hook for React components to retrieve localized messages.
+- Updated the starter `App` component to render user-facing app-shell text from the localization catalog instead of hardcoded component strings.
+- Added unit tests for Swedish detection, English fallback, first-supported-language selection, explicit English tag handling, message catalog lookup, and browser navigator language preference handling.
+
+Verification:
+- Attempted `npm test -- language`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally (`@testing-library/jest-dom`, `vitest/globals`, and `node` type definitions were unavailable).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- language
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 5 only.
+- No Step 6 setup-screen work or later functionality was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 5 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 6 — Build setup screen.
+
 ## Next action
 
-Continue with Step 5 from `docs/development-plan.md` when implementation is requested.
+Continue with Step 6 from `docs/development-plan.md` when implementation is requested.

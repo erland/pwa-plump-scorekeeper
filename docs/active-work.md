@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 2 — Add domain types and family scoring rule
+- Step 6 — Build setup screen
 
 ## Supported work types
 

@@ -344,6 +344,8 @@ Invalid game states are rejected before the UI flow depends on them.
 
 ## Step 5 — Add localization foundation
 
+Status: Implemented, pending local verification — 2026-04-27
+
 ### Goal
 
 Add English and Swedish localization with language detection from browser/device settings.
