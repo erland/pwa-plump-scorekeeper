@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 16 — Add end-to-end style user-flow tests
+- Step 17 — Final polish and release readiness
 
 ## Supported work types
 

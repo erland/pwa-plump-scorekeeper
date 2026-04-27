@@ -821,6 +821,8 @@ The app is accessible enough for normal form-based usage and does not block keyb
 
 ## Step 16 — Add end-to-end style user-flow tests
 
+Status: Implemented, pending local verification — 2026-04-27
+
 ### Goal
 
 Cover the most important complete scorekeeping flow.

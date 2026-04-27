@@ -971,3 +971,58 @@ Result:
 
 Next incomplete step:
 - Step 16 — Add end-to-end style user-flow tests
+
+
+---
+
+### Step 16 — Add end-to-end style user-flow tests
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: application-level React Testing Library coverage, setup-to-final-score flow, browser-language localization detection, and local-storage restore behavior.
+- Boundaries: no Step 17 final polish, release metadata, README, deployment instructions, or manual release checklist work was implemented.
+- Risk: the full test suite and production build still require local dependency installation.
+
+Changed files:
+- `src/__tests__/app-flow.test.tsx`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added an end-to-end style application flow test that configures Anna and Bo, selects a two-round increasing sequence, records bids and tricks for both rounds, and verifies final totals.
+- Added a Swedish browser-language rendering test by overriding `navigator.languages` at the application boundary.
+- Added a restore-after-remount test that verifies a saved active game is loaded from local storage when the application is rendered again.
+- Kept the change scoped to automated user-flow coverage and progress documentation.
+
+Verification:
+- Attempted:
+  ```bash
+  npm test -- app-flow
+  npm run build
+  ```
+  - Result: could not complete in this packaged environment because dependencies are not installed locally and `vitest`/React type packages are unavailable.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- app-flow
+  npm test
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 16 only.
+- No Step 17 final polish or release-readiness work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 16 user-flow test coverage is present.
+- Full local test and production build verification remain pending dependency installation.
+
+Next incomplete step:
+- Step 17 — Final polish and release readiness
