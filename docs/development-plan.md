@@ -170,6 +170,8 @@ type Game = {
 
 ## Step 1 — Create the Vite React TypeScript project
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Create the basic application skeleton and verify that it runs locally.

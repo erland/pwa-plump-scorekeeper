@@ -11,9 +11,11 @@ Created at: 2026-04-27
 
 The active plan is `docs/development-plan.md`.
 
-Do not implement anything until implementation is explicitly requested.
 When implementation is requested, implement exactly the first incomplete step from the active plan,
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
+
+Current next incomplete step:
+- Step 2 — Add domain types and family scoring rule
 
 ## Supported work types
 
@@ -29,4 +31,4 @@ update tests and verification guidance where practical, update `docs/agent-progr
 - If a new active plan replaces an existing one, archive the previous plan under `docs/work-history/<type>/`.
 - Do not implement from a chat-only plan until the plan has been stored in `docs/`.
 - If the user asks only to create/store a plan, do not implement anything.
-- If the user asks to create/store a plan and implement it, implement exactly the first incomplete step.
+- If the user asks to create/store and implement it, implement exactly the first incomplete step.
