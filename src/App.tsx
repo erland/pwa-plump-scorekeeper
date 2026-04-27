@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import BiddingScreen from './components/BiddingScreen';
+import ResultEntryScreen from './components/ResultEntryScreen';
 import SetupScreen from './components/SetupScreen';
 import type { Game } from './domain/gameTypes';
 import { useMessages } from './localization/useMessages';
@@ -20,6 +21,18 @@ export default function App() {
     return (
       <main className="app-shell" lang={language}>
         <BiddingScreen game={game} messages={messages} onContinue={setGame} />
+      </main>
+    );
+  }
+
+  if (game.phase === 'result-entry') {
+    return (
+      <main className="app-shell" lang={language}>
+        <ResultEntryScreen
+          game={game}
+          messages={messages}
+          onSaveRound={setGame}
+        />
       </main>
     );
   }

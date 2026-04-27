@@ -2,7 +2,7 @@
 
 ## Current status
 
-Step 5 from `docs/development-plan.md` has been implemented, pending local dependency install verification.
+Step 8 from `docs/development-plan.md` has been implemented, pending local dependency install verification.
 
 ## Active work
 
@@ -10,7 +10,7 @@ Step 5 from `docs/development-plan.md` has been implemented, pending local depen
 - Team profile: general-feature-delivery
 - Active plan: docs/development-plan.md
 - Status: In progress
-- Implementation status: Step 5 implemented, pending local dependency install verification
+- Implementation status: Step 8 implemented, pending local dependency install verification
 
 ## Step history
 
@@ -424,4 +424,66 @@ Notes:
 ## Next action
 
 Continue with Step 8 from `docs/development-plan.md` when implementation is requested.
+
+---
+
+### Step 8 — Build result-entry screen
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/components/ResultEntryScreen.tsx`, `src/App.tsx`, app styling, and UI tests.
+- Boundaries: no completed-round persistence, total-score calculation, round-summary screen, scoreboard, history, persistence, or PWA functionality was implemented.
+- Risk: the generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/components/ResultEntryScreen.tsx`
+- `src/App.tsx`
+- `src/App.css`
+- `src/__tests__/ResultEntryScreen.test.tsx`
+- `docs/development-plan.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added a localized result-entry screen for the current round.
+- Added one numeric tricks-taken input per player.
+- Displayed each player's existing bid next to the trick input.
+- Added live total-tricks feedback against the round card count.
+- Added live score preview using the existing family scoring rule.
+- Added save-round validation that blocks missing tricks, tricks above the round card count, and trick totals that do not equal the number of cards in the round.
+- Updated `App` to render the result-entry screen when the game phase is `result-entry`.
+- Added UI tests covering total-trick feedback, score preview, valid save callback, invalid total-trick blocking, and missing/out-of-range trick validation.
+
+Verification:
+- Attempted `npm test -- ResultEntryScreen`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- ResultEntryScreen
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 8 only.
+- No Step 9 completed-round persistence, totals, or round transition logic was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 8 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 9 — Complete rounds and calculate totals.
+
+## Next action
+
+Continue with Step 9 from `docs/development-plan.md` when implementation is requested.
 

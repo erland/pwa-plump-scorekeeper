@@ -474,6 +474,8 @@ The user can enter valid bids and move to result entry without losing data.
 
 ## Step 8 — Build result-entry screen
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Allow entry of actual tricks taken and preview calculated scores.

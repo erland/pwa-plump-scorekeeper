@@ -266,3 +266,14 @@ button:disabled {
     text-align: left;
   }
 }
+
+
+.result-value-row span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.result-value-row small {
+  color: #5d6b82;
+  font-weight: 600;
+}
