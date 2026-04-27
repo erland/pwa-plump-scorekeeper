@@ -861,6 +861,8 @@ The core user journey is covered by automated tests.
 
 ## Step 17 — Final polish and release readiness
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Prepare the app for practical use and static deployment.

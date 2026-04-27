@@ -1,6 +1,6 @@
 export const pwaAppName = 'Plump Scorekeeper';
 export const pwaShortName = 'Plump';
-export const pwaDescription = 'Offline scorekeeping for the Plump card game.';
+export const pwaDescription = 'Offline Plump card-game scorekeeping with bids, tricks, totals, Swedish and English text, and local device storage.';
 export const pwaThemeColor = '#1f4f46';
 export const pwaBackgroundColor = '#f7faf8';
 

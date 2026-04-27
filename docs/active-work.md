@@ -3,7 +3,7 @@
 Type: feature
 Team profile: general-feature-delivery
 Active plan: docs/development-plan.md
-Status: In progress
+Status: Complete
 Created from: uploaded functional specification and development plan
 Created at: 2026-04-27
 
@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 17 — Final polish and release readiness
+- None — all development-plan steps are complete
 
 ## Supported work types
 

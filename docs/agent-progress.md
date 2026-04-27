@@ -1026,3 +1026,79 @@ Result:
 
 Next incomplete step:
 - Step 17 — Final polish and release readiness
+
+
+---
+
+### Step 17 — Final polish and release readiness
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: release metadata, README/deployment documentation, PWA metadata, empty-state polish, localization text review, and release-readiness tests.
+- Boundaries: no new gameplay feature, persistence model change, scoring rule change, external integration, CI, deployment automation, or Step 18 work was added.
+- Risk: the full test suite and production build still require local dependency installation.
+
+Changed files:
+- `README.md`
+- `index.html`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+- `docs/release-checklist.md`
+- `src/components/Scoreboard.tsx`
+- `src/localization/messages.ts`
+- `src/pwa/pwaMetadata.ts`
+- `src/__tests__/release-readiness.test.ts`
+
+Implementation summary:
+- Added final page metadata, description, Apple mobile web app metadata, favicon links, and a no-script fallback.
+- Added a project README with features, local development commands, static deployment guidance, storage notes, localization behavior, and PWA metadata notes.
+- Added a release readiness checklist with automated commands and manual verification steps from the development plan.
+- Reviewed English and Swedish release-facing messages and polished empty-state wording.
+- Added a scoreboard empty state for defensive display when no players are available.
+- Added release-readiness tests for PWA metadata and English/Swedish release-facing messages.
+- Marked Step 17 complete in `docs/development-plan.md` and marked the active work complete in `docs/active-work.md`.
+
+Verification:
+- Attempted:
+  ```bash
+  npm test -- release-readiness
+  npm run build
+  ```
+  - Result: could not complete in this packaged environment because dependencies are not installed locally and `vitest`/React type packages are unavailable.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- release-readiness
+  npm test
+  npm run build
+  npm run preview
+  ```
+
+Manual release checklist:
+1. Create a new game.
+2. Complete at least three rounds.
+3. Refresh mid-bidding and confirm restore.
+4. Refresh mid-result-entry and confirm restore.
+5. Complete the game.
+6. Start a new game after confirmation.
+7. Test Swedish browser language.
+8. Test English fallback.
+9. Test offline reload after serving a production build.
+10. Test small and large screen layouts.
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 17 final polish and release readiness.
+- No default MCP servers, plugins, external APIs, GitHub integrations, CI, deployment automation, or external app integrations were added.
+
+Result:
+- Step 17 release-readiness files and polish are present.
+- Full local test and production build verification remain pending dependency installation.
+
+Next incomplete step:
+- None — all development-plan steps are complete

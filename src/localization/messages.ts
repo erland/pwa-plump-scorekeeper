@@ -99,9 +99,9 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
   en: {
     app: {
       title: 'Plump Scorekeeper',
-      eyebrow: 'Offline scorekeeping for Plump',
+      eyebrow: 'Offline Plump scorekeeping',
       intro:
-        'Set up players, record bids and tricks, and keep the table focused on the game.',
+        'Set up players, record bids and tricks, and keep the table focused on playing.',
       resetGame: 'Reset game',
       deleteSavedData: 'Delete saved data',
     },
@@ -208,7 +208,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       bidding: 'Budgivning',
       results: 'Resultat',
       summary: 'Rundsammanfattning',
-      scoreboard: 'Poängtavla',
+      scoreboard: 'Poängställning',
       history: 'Historik',
     },
     setup: {
@@ -240,7 +240,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       saveRound: 'Spara runda',
     },
     scoreboard: {
-      title: 'Poängtavla',
+      title: 'Poängställning',
       player: 'Spelare',
       roundScore: 'Rundpoäng',
       totalScore: 'Totalpoäng',
@@ -287,9 +287,9 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       cancel: 'Avbryt',
     },
     emptyStates: {
-      noPlayers: 'Inga spelare ännu.',
-      noCompletedRounds: 'Inga avslutade rundor ännu.',
-      noSavedGame: 'Inget sparat spel hittades.',
+      noPlayers: 'Inga spelare har lagts till ännu.',
+      noCompletedRounds: 'Inga rundor har avslutats ännu.',
+      noSavedGame: 'Inget sparat spel finns på den här enheten.',
     },
   },
 };
