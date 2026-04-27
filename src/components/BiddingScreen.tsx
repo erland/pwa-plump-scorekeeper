@@ -72,6 +72,9 @@ export default function BiddingScreen({
     currentRound?.bids ?? {},
   );
   const [errors, setErrors] = useState<string[]>([]);
+  const hasValidationErrors = errors.length > 0;
+  const validationSummaryId = 'bidding-validation-summary';
+  const bidFeedbackId = 'bid-feedback';
 
   const totalBids = useMemo(
     () =>
@@ -110,7 +113,12 @@ export default function BiddingScreen({
   }
 
   return (
-    <form className="game-screen" aria-labelledby="bidding-title" onSubmit={handleSubmit}>
+    <form
+      className="game-screen"
+      aria-describedby={`${bidFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
+      aria-labelledby="bidding-title"
+      onSubmit={handleSubmit}
+    >
       <div className="screen-heading">
         <p className="eyebrow">{messages.navigation.bidding}</p>
         <h1 id="bidding-title">{messages.bidding.title}</h1>
@@ -125,7 +133,12 @@ export default function BiddingScreen({
       </div>
 
       {errors.length > 0 ? (
-        <div className="validation-summary" role="alert" aria-label="Bidding validation errors">
+        <div
+          className="validation-summary"
+          id={validationSummaryId}
+          role="alert"
+          aria-label="Bidding validation errors"
+        >
           <ul>
             {errors.map((error) => (
               <li key={error}>{error}</li>
@@ -146,6 +159,13 @@ export default function BiddingScreen({
                 {messages.bidding.bidForPlayer}: {player.name}
               </span>
               <input
+                aria-describedby={`${bidFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
+                aria-invalid={
+                  hasValidationErrors &&
+                  (!Number.isInteger(bids[player.id]) ||
+                    Number(bids[player.id]) < 0 ||
+                    Number(bids[player.id]) > Number(currentRound?.cards ?? 0))
+                }
                 min="0"
                 max={currentRound?.cards}
                 inputMode="numeric"
@@ -158,7 +178,7 @@ export default function BiddingScreen({
         </div>
       </section>
 
-      <div className="round-preview" aria-live="polite">
+      <div className="round-preview" id={bidFeedbackId} aria-live="polite">
         {messages.bidding.totalBids}: {totalBids}
         {currentRound ? (
           <>

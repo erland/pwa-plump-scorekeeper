@@ -783,6 +783,8 @@ The app behaves like a small offline-capable installed app.
 
 ## Step 15 — Add accessibility and keyboard pass
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Ensure the app is usable with keyboard navigation and assistive technologies.

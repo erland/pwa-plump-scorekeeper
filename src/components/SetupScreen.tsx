@@ -51,6 +51,8 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
     useState<RoundSequenceMode>('up-and-down');
   const [errors, setErrors] = useState<string[]>([]);
   const [playerPendingRemoval, setPlayerPendingRemoval] = useState<EditablePlayer | null>(null);
+  const hasValidationErrors = errors.length > 0;
+  const validationSummaryId = 'setup-validation-summary';
 
   const roundDefinitions = useMemo(() => {
     try {
@@ -172,7 +174,12 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
   }
 
   return (
-    <form className="setup-screen" aria-labelledby="setup-title" onSubmit={handleSubmit}>
+    <form
+      className="setup-screen"
+      aria-describedby={hasValidationErrors ? validationSummaryId : undefined}
+      aria-labelledby="setup-title"
+      onSubmit={handleSubmit}
+    >
       <div className="screen-heading">
         <p className="eyebrow">{messages.app.eyebrow}</p>
         <h1 id="setup-title">{messages.setup.title}</h1>
@@ -180,7 +187,12 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
       </div>
 
       {errors.length > 0 ? (
-        <div className="validation-summary" role="alert" aria-label="Setup validation errors">
+        <div
+          className="validation-summary"
+          id={validationSummaryId}
+          role="alert"
+          aria-label="Setup validation errors"
+        >
           <ul>
             {errors.map((error) => (
               <li key={error}>{error}</li>
@@ -203,6 +215,8 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
               <label>
                 <span>{`${messages.setup.playerName} ${index + 1}`}</span>
                 <input
+                  aria-describedby={hasValidationErrors ? validationSummaryId : undefined}
+                  aria-invalid={hasValidationErrors && player.name.trim().length === 0}
                   aria-label={`${messages.setup.playerName} ${index + 1}`}
                   value={player.name}
                   onChange={(event) => updatePlayerName(player.id, event.target.value)}
@@ -242,6 +256,8 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
         <label>
           <span>{messages.setup.scoringRule}</span>
           <select
+            aria-describedby={hasValidationErrors ? validationSummaryId : undefined}
+            aria-invalid={hasValidationErrors && scoringRuleId !== DEFAULT_SCORING_RULE}
             value={scoringRuleId}
             onChange={(event) => setScoringRuleId(event.target.value as ScoringRuleId)}
           >
@@ -252,6 +268,11 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
         <label>
           <span>{messages.setup.maximumCards}</span>
           <input
+            aria-describedby={`round-sequence-preview${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
+            aria-invalid={
+              hasValidationErrors &&
+              (!Number.isInteger(maximumCards) || maximumCards < 1 || roundDefinitions.length < 1)
+            }
             min={1}
             step={1}
             type="number"
@@ -285,7 +306,7 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
         </fieldset>
       </section>
 
-      <div className="round-preview" aria-live="polite">
+      <div className="round-preview" id="round-sequence-preview" aria-live="polite">
         {messages.setup.roundSequence}: {roundDefinitions.map((round) => round.cards).join(', ')}
       </div>
 

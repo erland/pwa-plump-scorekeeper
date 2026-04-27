@@ -78,6 +78,9 @@ export default function ResultEntryScreen({
     currentRound?.tricks ?? {},
   );
   const [errors, setErrors] = useState<string[]>([]);
+  const hasValidationErrors = errors.length > 0;
+  const validationSummaryId = 'result-entry-validation-summary';
+  const trickFeedbackId = 'trick-feedback';
 
   const totalTricks = useMemo(
     () =>
@@ -132,6 +135,7 @@ export default function ResultEntryScreen({
   return (
     <form
       className="game-screen"
+      aria-describedby={`${trickFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
       aria-labelledby="result-entry-title"
       onSubmit={handleSubmit}
     >
@@ -151,6 +155,7 @@ export default function ResultEntryScreen({
       {errors.length > 0 ? (
         <div
           className="validation-summary"
+          id={validationSummaryId}
           role="alert"
           aria-label="Result entry validation errors"
         >
@@ -183,6 +188,13 @@ export default function ResultEntryScreen({
                   </small>
                 </span>
                 <input
+                  aria-describedby={`${trickFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
+                  aria-invalid={
+                    hasValidationErrors &&
+                    (!Number.isInteger(tricks[player.id]) ||
+                      Number(tricks[player.id]) < 0 ||
+                      Number(tricks[player.id]) > Number(currentRound?.cards ?? 0))
+                  }
                   min="0"
                   max={currentRound?.cards}
                   inputMode="numeric"
@@ -198,7 +210,7 @@ export default function ResultEntryScreen({
         </div>
       </section>
 
-      <div className="round-preview" aria-live="polite">
+      <div className="round-preview" id={trickFeedbackId} aria-live="polite">
         {messages.results.totalTricks}: {totalTricks}
         {currentRound ? (
           <>

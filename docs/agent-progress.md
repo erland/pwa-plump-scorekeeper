@@ -903,3 +903,71 @@ Notes:
 
 Continue with Step 15 from `docs/development-plan.md` when implementation is requested.
 
+
+
+---
+
+### Step 15 — Add accessibility and keyboard pass
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: form semantics, validation summaries, input accessibility attributes, confirmation dialog keyboard behavior, visible focus styles, and focused accessibility tests.
+- Boundaries: no Step 16 end-to-end user-flow tests were implemented.
+- Risk: a full accessibility review still requires manual keyboard and screen-reader checks in a browser after dependencies are installed.
+
+Changed files:
+- `src/components/ConfirmDialog.tsx`
+- `src/components/SetupScreen.tsx`
+- `src/components/BiddingScreen.tsx`
+- `src/components/ResultEntryScreen.tsx`
+- `src/App.css`
+- `src/__tests__/accessibility.test.tsx`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added visible `:focus-visible` styles for interactive controls, including forced-colors support.
+- Associated setup, bidding, and result-entry validation summaries with the affected forms and inputs using `aria-describedby`.
+- Added `aria-invalid` to invalid setup, bid, and trick inputs after validation fails.
+- Added stable IDs for validation summaries and live total/round feedback regions.
+- Improved confirmation dialogs with initial keyboard focus, Escape-to-cancel behavior, Tab focus wrapping, and focus restoration on unmount.
+- Added focused tests that assert validation associations and keyboard dialog behavior.
+
+Verification:
+- Attempted focused TypeScript check:
+  ```bash
+  npx tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler --jsx react-jsx --lib DOM,ES2020 src/components/ConfirmDialog.tsx
+  ```
+  - Result: could not fully complete because React dependency type packages were not installed locally in the packaged environment.
+  - The check did confirm the dialog focus-management code no longer has standalone DOM typing errors.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- accessibility
+  npm run build
+  ```
+
+Manual verification to run locally:
+1. Navigate setup using keyboard only.
+2. Enter bids using keyboard only.
+3. Enter results using keyboard only.
+4. Open and close confirmation dialogs using keyboard, including Escape and Tab/Shift+Tab.
+5. Confirm screen reader labels, validation summaries, and described-by relationships are meaningful using browser accessibility tools.
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 15 only.
+- No Step 16 end-to-end user-flow test work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 15 accessibility and keyboard support files are present.
+- Full local test and production build verification remain pending dependency installation.
+
+Next incomplete step:
+- Step 16 — Add end-to-end style user-flow tests
