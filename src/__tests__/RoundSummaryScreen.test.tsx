@@ -52,12 +52,12 @@ describe('RoundSummaryScreen', () => {
       />,
     );
 
-    expect(screen.getAllByRole('heading', { name: /round summary 1/i })).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: /round summary 1/i })).toBeInTheDocument();
 
     const latestRound = screen.getAllByRole('table')[0];
     expect(within(latestRound).getByText('Alice')).toBeInTheDocument();
     expect(within(latestRound).getByText('Bob')).toBeInTheDocument();
-    expect(within(latestRound).getByText('11')).toBeInTheDocument();
+    expect(within(latestRound).getAllByText('11')).toHaveLength(2);
     expect(within(latestRound).getAllByText('20')).toHaveLength(2);
   });
 

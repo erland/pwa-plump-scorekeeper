@@ -53,13 +53,14 @@ function validatePlayerValues(
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const expectedPlayerIds = new Set(players.map((player) => player.id));
+  const fieldPrefix = valueLabel === 'bid' ? 'bids' : 'tricks';
 
   if (!Number.isInteger(cards) || cards < 1) {
     addIssue(issues, 'cards', 'Round cards must be a positive integer.');
   }
 
   for (const player of players) {
-    const field = `${valueLabel}s.${player.id}`;
+    const field = `${fieldPrefix}.${player.id}`;
     const value = values[player.id];
 
     if (value === null || value === undefined) {
@@ -89,7 +90,7 @@ function validatePlayerValues(
     if (!expectedPlayerIds.has(playerId)) {
       addIssue(
         issues,
-        `${valueLabel}s.${playerId}`,
+        `${fieldPrefix}.${playerId}`,
         `Unexpected ${valueLabel} for unknown player.`,
       );
     }

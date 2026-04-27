@@ -54,7 +54,7 @@ export default function RoundSummaryScreen({
         <section className="setup-section summary-panel" aria-labelledby="latest-round-title">
           <div className="section-heading">
             <h2 id="latest-round-title">
-              {messages.summary.roundTitle} {latestRound.roundNumber}
+              {messages.summary.latestRound} {latestRound.roundNumber}
             </h2>
           </div>
 

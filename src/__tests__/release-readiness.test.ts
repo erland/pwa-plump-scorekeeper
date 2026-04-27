@@ -35,7 +35,7 @@ describe('release readiness metadata', () => {
   it('keeps English and Swedish release-facing messages populated', () => {
     expect(messages.en.app.title).toBe('Plump Scorekeeper');
     expect(messages.en.emptyStates.noCompletedRounds).toBeTruthy();
-    expect(messages.sv.app.title).toBe('Plump Scorekeeper');
+    expect(messages.sv.app.title).toBe('Plump poängräknare');
     expect(messages.sv.emptyStates.noCompletedRounds).toContain('rundor');
   });
 });

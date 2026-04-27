@@ -53,6 +53,7 @@ export type MessageCatalog = {
   };
   summary: {
     roundTitle: string;
+    latestRound: string;
     cards: string;
     bid: string;
     tricks: string;
@@ -150,6 +151,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
     },
     summary: {
       roundTitle: 'Round summary',
+      latestRound: 'Latest round',
       cards: 'Cards',
       bid: 'Bid',
       tricks: 'Tricks',
@@ -248,6 +250,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
     },
     summary: {
       roundTitle: 'Rundsammanfattning',
+      latestRound: 'Senaste runda',
       cards: 'Kort',
       bid: 'Bud',
       tricks: 'Stick',

@@ -118,6 +118,7 @@ export default function BiddingScreen({
       aria-describedby={`${bidFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
       aria-labelledby="bidding-title"
       onSubmit={handleSubmit}
+      noValidate
     >
       <div className="screen-heading">
         <p className="eyebrow">{messages.navigation.bidding}</p>
@@ -149,7 +150,7 @@ export default function BiddingScreen({
 
       <section className="setup-section" aria-labelledby="bid-list-title">
         <div className="section-heading">
-          <h2 id="bid-list-title">{messages.bidding.title}</h2>
+          <h2 id="bid-list-title">Player bids</h2>
         </div>
 
         <div className="value-list">

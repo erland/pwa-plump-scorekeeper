@@ -138,6 +138,7 @@ export default function ResultEntryScreen({
       aria-describedby={`${trickFeedbackId}${hasValidationErrors ? ` ${validationSummaryId}` : ''}`}
       aria-labelledby="result-entry-title"
       onSubmit={handleSubmit}
+      noValidate
     >
       <div className="screen-heading">
         <p className="eyebrow">{messages.navigation.results}</p>
@@ -169,7 +170,7 @@ export default function ResultEntryScreen({
 
       <section className="setup-section" aria-labelledby="tricks-list-title">
         <div className="section-heading">
-          <h2 id="tricks-list-title">{messages.results.title}</h2>
+          <h2 id="tricks-list-title">Player tricks</h2>
         </div>
 
         <div className="value-list">

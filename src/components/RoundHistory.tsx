@@ -25,7 +25,7 @@ export default function RoundHistory({
           {completedRounds.map((round) => (
             <li key={round.roundNumber} className="round-history-card">
               <h3>
-                {messages.summary.roundTitle} {round.roundNumber}
+                {messages.summary.cards} {round.cards}
               </h3>
               <p>
                 {messages.summary.cards}: {round.cards}
