@@ -187,6 +187,58 @@ Notes:
 - `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
 - The next incomplete step is Step 4 — Add validation logic.
 
+---
+
+### Step 4 — Add validation logic
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/domain/validation.ts` and validation unit tests.
+- Boundaries: no localization, UI components, persistence, PWA, totals, or round progression work was added because those belong to later plan steps.
+- Risk: generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/domain/validation.ts`
+- `src/__tests__/validation.test.ts`
+- `docs/development-plan.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added UI-independent setup validation for minimum player count, non-empty player names, a non-empty round sequence, and selected/supported scoring rule.
+- Added bidding validation for exactly one bid per player, integer bids, non-negative bids, and bids that do not exceed the round card count.
+- Added result-entry validation for exactly one tricks-taken value per player, integer tricks, non-negative tricks, tricks that do not exceed the round card count, and tricks totals matching the round card count.
+- Added helper functions for validating `CurrentRoundDraft` bid and trick values without coupling validation to UI components.
+
+Verification:
+- Attempted `npm test -- validation`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally (`@testing-library/jest-dom`, `vitest/globals`, and `node` type definitions were unavailable).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- validation
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 4 only.
+- No Step 5 localization foundation or later functionality was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 4 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 5 — Add localization foundation.
+
 ## Next action
 
-Continue with Step 4 from `docs/development-plan.md` when implementation is requested.
+Continue with Step 5 from `docs/development-plan.md` when implementation is requested.

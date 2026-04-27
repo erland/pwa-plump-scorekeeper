@@ -294,6 +294,8 @@ Round definitions are generated consistently and safely reject invalid maximum-c
 
 ## Step 4 — Add validation logic
 
+Status: Implemented, pending local verification — 2026-04-27
+
 ### Goal
 
 Implement validation independent from UI components.
