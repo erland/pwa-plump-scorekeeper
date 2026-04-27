@@ -553,6 +553,8 @@ Round data and total scores are correct across multiple rounds.
 
 ## Step 10 — Build round summary, scoreboard, and history
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Show the user what happened in the completed round and the current standings.

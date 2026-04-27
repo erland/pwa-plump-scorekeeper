@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import BiddingScreen from './components/BiddingScreen';
 import ResultEntryScreen from './components/ResultEntryScreen';
+import RoundSummaryScreen from './components/RoundSummaryScreen';
 import SetupScreen from './components/SetupScreen';
 import type { Game } from './domain/gameTypes';
 import { useMessages } from './localization/useMessages';
@@ -32,6 +33,18 @@ export default function App() {
           game={game}
           messages={messages}
           onSaveRound={setGame}
+        />
+      </main>
+    );
+  }
+
+  if (game.phase === 'round-summary' || game.phase === 'complete') {
+    return (
+      <main className="app-shell" lang={language}>
+        <RoundSummaryScreen
+          game={game}
+          messages={messages}
+          onContinue={setGame}
         />
       </main>
     );

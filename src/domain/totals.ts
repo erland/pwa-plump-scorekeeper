@@ -106,3 +106,58 @@ export function completeCurrentRound(
     currentRound: null,
   };
 }
+
+export function createRoundDraft(
+  game: Game,
+  roundNumber: number,
+): CurrentRoundDraft {
+  const roundDefinition = game.roundDefinitions.find(
+    (round) => round.roundNumber === roundNumber,
+  );
+
+  if (!roundDefinition) {
+    throw new Error(`Round ${roundNumber} is not defined.`);
+  }
+
+  const emptyPlayerValues = game.players.reduce<PlayerValues<number | null>>(
+    (values, player) => {
+      values[player.id] = null;
+      return values;
+    },
+    {},
+  );
+
+  return {
+    roundNumber: roundDefinition.roundNumber,
+    cards: roundDefinition.cards,
+    bids: { ...emptyPlayerValues },
+    tricks: { ...emptyPlayerValues },
+  };
+}
+
+export function advanceAfterRoundSummary(game: Game): Game {
+  const latestRound = game.completedRounds[game.completedRounds.length - 1];
+
+  if (!latestRound) {
+    throw new Error('Cannot advance without a completed round.');
+  }
+
+  const nextRoundNumber = latestRound.roundNumber + 1;
+  const hasNextRound = game.roundDefinitions.some(
+    (round) => round.roundNumber === nextRoundNumber,
+  );
+
+  if (!hasNextRound) {
+    return {
+      ...game,
+      phase: 'complete',
+      currentRound: null,
+    };
+  }
+
+  return {
+    ...game,
+    phase: 'bidding',
+    currentRound: createRoundDraft(game, nextRoundNumber),
+  };
+}

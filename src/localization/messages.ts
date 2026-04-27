@@ -49,6 +49,15 @@ export type MessageCatalog = {
     totalScore: string;
     rank: string;
   };
+  summary: {
+    roundTitle: string;
+    cards: string;
+    bid: string;
+    tricks: string;
+    continueToNextRound: string;
+    gameComplete: string;
+    finalStandings: string;
+  };
   validation: {
     atLeastTwoPlayers: string;
     playerNameRequired: string;
@@ -132,6 +141,15 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       roundScore: 'Round score',
       totalScore: 'Total score',
       rank: 'Rank',
+    },
+    summary: {
+      roundTitle: 'Round summary',
+      cards: 'Cards',
+      bid: 'Bid',
+      tricks: 'Tricks',
+      continueToNextRound: 'Continue to next round',
+      gameComplete: 'Game complete',
+      finalStandings: 'Final standings',
     },
     validation: {
       atLeastTwoPlayers: 'At least two players are required.',
@@ -217,6 +235,15 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       roundScore: 'Rundpoäng',
       totalScore: 'Totalpoäng',
       rank: 'Placering',
+    },
+    summary: {
+      roundTitle: 'Rundsammanfattning',
+      cards: 'Kort',
+      bid: 'Bud',
+      tricks: 'Stick',
+      continueToNextRound: 'Fortsätt till nästa runda',
+      gameComplete: 'Spelet är klart',
+      finalStandings: 'Slutställning',
     },
     validation: {
       atLeastTwoPlayers: 'Minst två spelare krävs.',

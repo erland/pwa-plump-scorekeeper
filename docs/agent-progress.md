@@ -549,3 +549,74 @@ Notes:
 
 Continue with Step 10 from `docs/development-plan.md` when implementation is requested.
 
+---
+
+### Step 10 — Build round summary, scoreboard, and history
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/components/RoundSummaryScreen.tsx`, `src/components/Scoreboard.tsx`, `src/components/RoundHistory.tsx`, `src/domain/totals.ts`, App routing, summary UI tests, and progress documentation.
+- Boundaries: no Step 11 local persistence, reset/delete saved game action, or storage serialization was implemented.
+- Risk: the generated package does not include installed dependencies, so full React test and build verification must be run after `npm install`.
+
+Changed files:
+- `src/components/RoundSummaryScreen.tsx`
+- `src/components/Scoreboard.tsx`
+- `src/components/RoundHistory.tsx`
+- `src/domain/totals.ts`
+- `src/localization/messages.ts`
+- `src/App.tsx`
+- `src/App.css`
+- `src/__tests__/RoundSummaryScreen.test.tsx`
+- `src/__tests__/totals.test.ts`
+- `docs/development-plan.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added the round summary screen for the latest completed round.
+- Added scoreboard rendering with running totals and score-based ranking.
+- Added round history rendering for completed rounds.
+- Added continue-to-next-round behavior that creates an empty bidding draft for the next round.
+- Added game-complete behavior that shows final standings and suppresses the continue button after the final round.
+- Updated App routing to render the summary/final standings screen for `round-summary` and `complete` phases.
+- Added localization entries and responsive table/history styling.
+- Added domain tests for creating next-round drafts, advancing to the next round, and completing the game.
+- Added UI tests for round summary details, scoreboard/history display, next-round continuation, and final standings behavior.
+
+Verification:
+- Passed domain-only TypeScript check:
+  ```bash
+  npx tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler src/domain/gameTypes.ts src/domain/scoring.ts src/domain/totals.ts
+  ```
+- Attempted `npm test -- RoundSummaryScreen Scoreboard RoundHistory`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- RoundSummaryScreen Scoreboard RoundHistory
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 10 only.
+- No Step 11 local persistence or storage behavior was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 10 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 11 — Add local persistence.
+
+## Next action
+
+Continue with Step 11 from `docs/development-plan.md` when implementation is requested.

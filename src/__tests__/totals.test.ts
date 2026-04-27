@@ -1,9 +1,11 @@
 import type { Game } from '../domain/gameTypes';
 import {
+  advanceAfterRoundSummary,
   calculateRoundScores,
   calculateTotals,
   completeCurrentRound,
   createCompletedRound,
+  createRoundDraft,
 } from '../domain/totals';
 
 function createGame(): Game {
@@ -128,6 +130,57 @@ describe('totals', () => {
         'player-1': 11,
         'player-2': 20,
       },
+    });
+  });
+
+
+  it('creates an empty draft for the next round', () => {
+    const draft = createRoundDraft(createGame(), 2);
+
+    expect(draft).toEqual({
+      roundNumber: 2,
+      cards: 4,
+      bids: {
+        'player-1': null,
+        'player-2': null,
+      },
+      tricks: {
+        'player-1': null,
+        'player-2': null,
+      },
+    });
+  });
+
+  it('advances from summary to bidding for the next round', () => {
+    const summaryGame = completeCurrentRound(createGame(), {
+      'player-1': 1,
+      'player-2': 2,
+    });
+
+    const nextGame = advanceAfterRoundSummary(summaryGame);
+
+    expect(nextGame).toMatchObject({
+      phase: 'bidding',
+      currentRound: {
+        roundNumber: 2,
+        cards: 4,
+      },
+    });
+  });
+
+  it('marks the game complete after the final round summary', () => {
+    const oneRoundGame = {
+      ...createGame(),
+      roundDefinitions: [{ roundNumber: 1, cards: 3 }],
+    };
+    const summaryGame = completeCurrentRound(oneRoundGame, {
+      'player-1': 1,
+      'player-2': 2,
+    });
+
+    expect(advanceAfterRoundSummary(summaryGame)).toMatchObject({
+      phase: 'complete',
+      currentRound: null,
     });
   });
 
