@@ -620,3 +620,70 @@ Notes:
 ## Next action
 
 Continue with Step 11 from `docs/development-plan.md` when implementation is requested.
+---
+
+### Step 11 — Add local persistence
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/persistence/gameStorage.ts`, App initialization/state transitions, localization copy, persistence tests, and progress documentation.
+- Boundaries: no Step 12 custom confirmation dialog component, remove-player confirmation, or broader destructive-action flow work was implemented.
+- Risk: full React test and build verification still requires installing dependencies locally because the generated package excludes `node_modules/`.
+
+Changed files:
+- `src/persistence/gameStorage.ts`
+- `src/__tests__/persistence.test.ts`
+- `src/App.tsx`
+- `src/App.css`
+- `src/localization/messages.ts`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added a versioned localStorage persistence layer for the current game.
+- Added migration-safe parsing that accepts the current versioned envelope and early bare `Game` payloads.
+- Added graceful handling for missing, corrupt, invalid, or unsupported saved data.
+- Added automatic game restore during App startup.
+- Added automatic save after meaningful game state changes.
+- Added reset/delete saved game behavior with browser confirmation.
+- Added a replacement confirmation guard before starting a new game when a saved unfinished game would be replaced.
+- Added persistence tests for serialization, save/load/delete, invalid data handling, and early bare-game parsing.
+
+Verification:
+- Passed persistence/domain TypeScript check:
+  ```bash
+  npx tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler --lib DOM,ES2020 src/domain/gameTypes.ts src/persistence/gameStorage.ts
+  ```
+- Attempted `npm test -- persistence`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- persistence
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 11 only.
+- No Step 12 custom `ConfirmDialog`, remove-player confirmation, or additional reset flow work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 11 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 12 — Add confirmation and reset flows.
+
+## Next action
+
+Continue with Step 12 from `docs/development-plan.md` when implementation is requested.

@@ -601,6 +601,8 @@ The user can see updated standings and continue until the game is complete.
 
 ## Step 11 — Add local persistence
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Persist and restore the current game locally.

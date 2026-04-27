@@ -34,6 +34,13 @@ textarea {
   min-height: 100vh;
 }
 
+.app-actions {
+  position: fixed;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+}
+
 .app-shell {
   display: grid;
   min-height: 100vh;

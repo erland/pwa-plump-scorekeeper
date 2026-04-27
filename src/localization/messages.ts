@@ -5,6 +5,7 @@ export type MessageCatalog = {
     title: string;
     eyebrow: string;
     intro: string;
+    resetGame: string;
   };
   navigation: {
     setup: string;
@@ -98,6 +99,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       eyebrow: 'Offline scorekeeping for Plump',
       intro:
         'Set up players, record bids and tricks, and keep the table focused on the game.',
+      resetGame: 'Reset game',
     },
     navigation: {
       setup: 'Setup',
@@ -192,6 +194,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       eyebrow: 'Poängräkning för Plump utan uppkoppling',
       intro:
         'Lägg till spelare, skriv in bud och stick, och håll fokus på spelet.',
+      resetGame: 'Nollställ spel',
     },
     navigation: {
       setup: 'Inställningar',
