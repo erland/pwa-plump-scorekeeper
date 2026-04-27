@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 7 — Build bidding screen
+- Step 8 — Build result-entry screen
 
 ## Supported work types
 

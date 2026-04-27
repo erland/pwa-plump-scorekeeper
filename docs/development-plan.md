@@ -433,6 +433,8 @@ A valid game can be created from the UI, and invalid setup states show localized
 
 ## Step 7 — Build bidding screen
 
+Status: Implemented, pending local verification — 2026-04-27
+
 ### Goal
 
 Allow bid entry for the current round.

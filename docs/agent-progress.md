@@ -364,3 +364,64 @@ Notes:
 
 Continue with Step 7 from `docs/development-plan.md` when implementation is requested.
 
+---
+
+### Step 7 — Build bidding screen
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/components/BiddingScreen.tsx`, `src/App.tsx`, app styling, and UI tests.
+- Boundaries: no result-entry screen implementation, round completion, totals, persistence, PWA setup, or later workflow functionality was implemented.
+- Risk: the generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/components/BiddingScreen.tsx`
+- `src/App.tsx`
+- `src/App.css`
+- `src/__tests__/BiddingScreen.test.tsx`
+- `docs/development-plan.md`
+- `docs/agent-progress.md`
+- `docs/active-work.md`
+
+Implementation summary:
+- Added a localized bidding screen for the current round.
+- Added one numeric bid input per player.
+- Added live total-bid feedback alongside the available trick count for the round.
+- Added validation before moving to result entry, using the existing domain bid validation and localized UI messages.
+- Updated `App` to render the bidding screen after setup starts a game and transition to `result-entry` after valid bids.
+- Added UI tests covering bid entry feedback, successful continuation with stored bids, and blocking invalid/missing bids.
+
+Verification:
+- Attempted `npm test -- BiddingScreen`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm install`.
+  - Result: could not complete in this environment before the execution limit.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- BiddingScreen
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 7 only.
+- No Step 8 result-entry-screen work or later functionality was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 7 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 8 — Build result-entry screen.
+
+## Next action
+
+Continue with Step 8 from `docs/development-plan.md` when implementation is requested.
+
