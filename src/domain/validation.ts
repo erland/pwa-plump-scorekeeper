@@ -149,8 +149,9 @@ export function validateTricks(
   );
 
   if (allKnownTricksAreIntegers) {
-    const trickTotal = knownTrickValues.reduce(
-      (total, value) => total + Number(value),
+    const trickValues = knownTrickValues as number[];
+    const trickTotal = trickValues.reduce(
+      (total, value) => total + value,
       0,
     );
 

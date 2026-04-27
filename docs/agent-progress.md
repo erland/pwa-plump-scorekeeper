@@ -1143,3 +1143,93 @@ Result:
 
 Next incomplete step:
 - None — all development-plan steps are complete
+---
+
+### Bugfix — Resolve local build TypeScript errors
+
+Status: Implemented, pending full local verification
+
+Executor:
+- ChatGPT zip workflow fallback, using bugfix scope.
+
+Reported errors:
+- `src/domain/validation.ts` reduced trick values that TypeScript still considered nullable.
+- `vite.config.ts` mixed Vitest config typing with Vite plugin typing, producing duplicate Vite plugin type incompatibilities.
+- PWA/Vite/Workbox declaration files referenced worker and optional package types during the node-config typecheck.
+- Vitest declaration files required Chai types in the local dependency graph.
+
+Changed files:
+- `src/domain/validation.ts`
+- `vite.config.ts`
+- `vitest.config.ts`
+- `tsconfig.node.json`
+- `package.json`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Narrowed known trick values to `number[]` before reducing them.
+- Split test configuration into `vitest.config.ts` and restored `vite.config.ts` to Vite-only build configuration.
+- Added DOM and WebWorker libs plus `skipLibCheck` to the node/config TypeScript project to avoid checking third-party declaration internals during app builds.
+- Added missing development type/package dependencies for Chai and vite-plugin-pwa asset-generator declarations.
+
+Verification:
+- Passed focused strict TypeScript check:
+  ```bash
+  tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler --strict src/domain/validation.ts
+  ```
+- Full local verification still requires dependency installation/update.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm run build
+  npm test
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to the reported build/type errors.
+- No gameplay, scoring, persistence, PWA runtime behavior, or new feature scope was added.
+
+Result:
+- Build-error fixes are present.
+- Full build and test verification should be rerun locally after dependency installation updates `node_modules` and the package lockfile.
+
+
+
+---
+
+### Bugfix — Resolve PWA asset-generator peer dependency conflict
+
+Status: Implemented, pending full local verification
+
+Executor:
+- ChatGPT zip workflow fallback, using bugfix scope.
+
+Reported error:
+- `npm install` failed with `ERESOLVE` because `vite-plugin-pwa@0.21.2` declares an optional peer dependency on `@vite-pwa/assets-generator@^0.2.6`, while the project package file requested `@vite-pwa/assets-generator@^1.0.2`.
+
+Changed files:
+- `package.json`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Changed `@vite-pwa/assets-generator` from `^1.0.2` to `^0.2.6` so it satisfies the peer range required by `vite-plugin-pwa@0.21.x`.
+- Kept the fix scoped to dependency resolution only.
+- Did not change app behavior, PWA runtime configuration, gameplay, scoring, persistence, or tests.
+
+Verification:
+- Not run in this packaged environment because dependency installation requires local npm registry access.
+- Exact local verification commands:
+  ```bash
+  rm -rf node_modules package-lock.json
+  npm install
+  npm run build
+  npm test
+  ```
+
+Review result:
+- Pass with notes.
+- The change directly addresses the reported npm dependency conflict and does not expand implementation scope.
+
+Result:
+- The package dependency graph should now allow `npm install` to resolve `vite-plugin-pwa@0.21.x` with a compatible optional asset-generator package.
