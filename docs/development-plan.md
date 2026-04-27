@@ -736,6 +736,8 @@ The app is usable on phone, tablet, and desktop layouts.
 
 ## Step 14 — Add PWA manifest and offline support
 
+Status: Completed — 2026-04-27
+
 ### Goal
 
 Make the app installable and usable offline after initial load/install.

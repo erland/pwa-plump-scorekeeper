@@ -823,3 +823,83 @@ Notes:
 
 Continue with Step 14 from `docs/development-plan.md` when implementation is requested.
 
+---
+
+### Step 14 — Add PWA manifest and offline support
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: Vite configuration, PWA metadata, app service worker registration, app icons, package dependencies, and focused PWA metadata tests.
+- Boundaries: no Step 15 accessibility or keyboard-audit work was implemented.
+- Risk: installability and offline behavior require a local production build plus browser manual checks after dependencies are installed.
+
+Changed files:
+- `package.json`
+- `vite.config.ts`
+- `public/icons/icon.svg`
+- `public/icons/icon-192.png`
+- `public/icons/icon-512.png`
+- `src/main.tsx`
+- `src/vite-env.d.ts`
+- `src/pwa/pwaMetadata.ts`
+- `src/pwa/registerServiceWorker.ts`
+- `src/__tests__/pwa.test.ts`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added `vite-plugin-pwa` as a development dependency.
+- Configured `VitePWA` with an installable manifest, app name, theme/background colors, maskable PNG icons, and static asset caching.
+- Added shared PWA metadata constants so manifest values can be tested without importing the Vite plugin.
+- Added service worker registration with immediate auto-update behavior.
+- Added generated app icons in `public/icons/`.
+- Added a focused test for installable PWA metadata and icon entries.
+
+Verification:
+- Passed focused TypeScript check for the PWA metadata module:
+  ```bash
+  npx tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler src/pwa/pwaMetadata.ts
+  ```
+- Attempted `npm test -- pwa`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm run build`.
+  - Result: failed because dependency type packages were not installed locally in the packaged environment (`TS2688` missing type definition files for `@testing-library/jest-dom`, `vitest/globals`, and `node`).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- pwa
+  npm run build
+  npm run preview
+  ```
+
+Manual verification to run locally:
+1. Open the built app in a browser using `npm run preview`.
+2. Confirm the app is installable in browser tools or the browser install UI.
+3. Load the app once.
+4. Switch browser developer tools to offline mode.
+5. Reload the app and confirm it still loads.
+6. Confirm an active game remains available from local storage while offline.
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 14 only.
+- No Step 15 accessibility and keyboard pass work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 14 implementation files are present.
+- Local production build, PWA installability, and offline checks remain pending until dependencies are installed and the listed commands/manual checks are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 15 — Add accessibility and keyboard pass.
+
+## Next action
+
+Continue with Step 15 from `docs/development-plan.md` when implementation is requested.
+

@@ -15,7 +15,7 @@ When implementation is requested, implement exactly the first incomplete step fr
 update tests and verification guidance where practical, update `docs/agent-progress.md`, and stop after one step.
 
 Current next incomplete step:
-- Step 14 — Add PWA manifest and offline support
+- Step 15 — Add accessibility and keyboard pass
 
 ## Supported work types
 
