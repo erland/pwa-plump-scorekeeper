@@ -389,6 +389,8 @@ The app can render either English or Swedish text based on detected language.
 
 ## Step 6 — Build setup screen
 
+Status: Implemented, pending local verification
+
 ### Goal
 
 Allow the user to configure a game before it starts.

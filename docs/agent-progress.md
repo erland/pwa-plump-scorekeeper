@@ -300,3 +300,67 @@ Notes:
 ## Next action
 
 Continue with Step 6 from `docs/development-plan.md` when implementation is requested.
+
+---
+
+### Step 6 — Build setup screen
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/components/SetupScreen.tsx`, `src/App.tsx`, app styling, and UI tests.
+- Boundaries: no bidding screen, result-entry screen, round persistence, totals, PWA setup, or later workflow functionality was implemented.
+- Risk: the generated package does not include installed dependencies, so verification must be run after `npm install`.
+
+Changed files:
+- `src/components/SetupScreen.tsx`
+- `src/App.tsx`
+- `src/App.css`
+- `src/__tests__/SetupScreen.test.tsx`
+- `src/__tests__/App.test.tsx`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added a localized setup form with editable player rows.
+- Added player add, remove, rename, and reorder behavior before game start.
+- Added family scoring rule selection, maximum-card input, and increasing/up-and-down round sequence selection.
+- Added setup validation that blocks invalid starts and shows localized validation messages for missing players, empty names, missing scoring rule, unsupported scoring rule, and invalid round sequence.
+- Added game creation from setup that initializes the first bidding round draft.
+- Updated `App` to render the setup screen until a valid game is started.
+- Added UI tests covering valid game start, player add/rename/remove/reorder behavior, invalid setup validation, round sequence settings, and the updated default app shell.
+
+Verification:
+- Attempted `npm test -- SetupScreen`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted `npm install`.
+  - Result: could not complete in this environment before the execution limit.
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- SetupScreen
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 6 only.
+- No Step 7 bidding-screen work or later functionality was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 6 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 7 — Build bidding screen.
+
+## Next action
+
+Continue with Step 7 from `docs/development-plan.md` when implementation is requested.
+

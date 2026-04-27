@@ -72,3 +72,157 @@ h1 {
   color: #3d4b63;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
+
+
+.screen-heading {
+  margin-bottom: 2rem;
+}
+
+.setup-screen {
+  width: min(100%, 56rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid rgba(29, 53, 87, 0.12);
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 1.25rem 3rem rgba(23, 32, 51, 0.08);
+}
+
+.setup-section {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 1.25rem;
+}
+
+.player-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 0.75rem;
+  border: 1px solid rgba(29, 53, 87, 0.12);
+  border-radius: 1rem;
+  background: #f8fafc;
+}
+
+label,
+fieldset {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  color: #25324a;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(29, 53, 87, 0.24);
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  background: #ffffff;
+  color: #172033;
+}
+
+fieldset {
+  border: 1px solid rgba(29, 53, 87, 0.12);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+fieldset input {
+  width: auto;
+}
+
+.settings-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 800;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.primary-button {
+  width: 100%;
+  margin-top: 1.5rem;
+  background: #1d3557;
+  color: #ffffff;
+}
+
+.secondary-button,
+.row-actions button {
+  background: #e8f1f7;
+  color: #1d3557;
+}
+
+.validation-summary {
+  border: 1px solid #d55c5a;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff5f5;
+  color: #8f2220;
+}
+
+.validation-summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.round-preview {
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #edf6f9;
+  color: #1d3557;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .settings-grid,
+  .player-row {
+    grid-template-columns: 1fr;
+  }
+}
