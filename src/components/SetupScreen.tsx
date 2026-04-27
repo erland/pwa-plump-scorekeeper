@@ -6,6 +6,7 @@ import {
   type RoundSequenceMode,
 } from '../domain/roundSequence';
 import type { MessageCatalog } from '../localization/messages';
+import ConfirmDialog from './ConfirmDialog';
 
 type SetupScreenProps = {
   messages: MessageCatalog;
@@ -49,6 +50,7 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
   const [roundSequenceMode, setRoundSequenceMode] =
     useState<RoundSequenceMode>('up-and-down');
   const [errors, setErrors] = useState<string[]>([]);
+  const [playerPendingRemoval, setPlayerPendingRemoval] = useState<EditablePlayer | null>(null);
 
   const roundDefinitions = useMemo(() => {
     try {
@@ -73,10 +75,23 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
     ]);
   }
 
-  function removePlayer(playerId: string) {
+  function requestRemovePlayer(player: EditablePlayer) {
+    setPlayerPendingRemoval(player);
+  }
+
+  function confirmRemovePlayer() {
+    if (!playerPendingRemoval) {
+      return;
+    }
+
     setPlayers((currentPlayers) =>
-      currentPlayers.filter((player) => player.id !== playerId),
+      currentPlayers.filter((player) => player.id !== playerPendingRemoval.id),
     );
+    setPlayerPendingRemoval(null);
+  }
+
+  function cancelRemovePlayer() {
+    setPlayerPendingRemoval(null);
   }
 
   function movePlayer(playerId: string, direction: -1 | 1) {
@@ -213,7 +228,7 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
                 <button
                   type="button"
                   aria-label={`${messages.setup.removePlayer}: ${player.name}`}
-                  onClick={() => removePlayer(player.id)}
+                  onClick={() => requestRemovePlayer(player)}
                 >
                   {messages.setup.removePlayer}
                 </button>
@@ -277,6 +292,17 @@ export default function SetupScreen({ messages, onStartGame }: SetupScreenProps)
       <button className="primary-button" type="submit">
         {messages.setup.startGame}
       </button>
+
+      {playerPendingRemoval ? (
+        <ConfirmDialog
+          cancelLabel={messages.confirmation.cancel}
+          confirmLabel={messages.confirmation.confirm}
+          message={`${messages.confirmation.removePlayerBody} ${playerPendingRemoval.name}`}
+          onCancel={cancelRemovePlayer}
+          onConfirm={confirmRemovePlayer}
+          title={messages.confirmation.removePlayerTitle}
+        />
+      ) : null}
     </form>
   );
 }

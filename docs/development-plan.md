@@ -647,6 +647,8 @@ A user can close or refresh the app without losing the current game.
 
 ## Step 12 — Add confirmation and reset flows
 
+Status: Implemented, pending local verification — 2026-04-27
+
 ### Goal
 
 Prevent accidental destructive actions.

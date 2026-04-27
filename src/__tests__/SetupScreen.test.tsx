@@ -40,6 +40,7 @@ describe('SetupScreen', () => {
 
     await user.click(screen.getByRole('button', { name: /move player up: alice/i }));
     await user.click(screen.getByRole('button', { name: /remove player: player 1/i }));
+    await user.click(screen.getByRole('button', { name: /confirm/i }));
     await user.click(screen.getByRole('button', { name: /start game/i }));
 
     const startedGame = onStartGame.mock.calls[0][0];
@@ -57,6 +58,7 @@ describe('SetupScreen', () => {
 
     await user.clear(screen.getByLabelText(/player name 1/i));
     await user.click(screen.getByRole('button', { name: /remove player: player 2/i }));
+    await user.click(screen.getByRole('button', { name: /confirm/i }));
     await user.click(screen.getByRole('button', { name: /start game/i }));
 
     const alert = screen.getByRole('alert', { name: /setup validation errors/i });

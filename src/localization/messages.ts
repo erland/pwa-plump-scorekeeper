@@ -6,6 +6,7 @@ export type MessageCatalog = {
     eyebrow: string;
     intro: string;
     resetGame: string;
+    deleteSavedData: string;
   };
   navigation: {
     setup: string;
@@ -78,6 +79,8 @@ export type MessageCatalog = {
   confirmation: {
     resetGameTitle: string;
     resetGameBody: string;
+    deleteSavedDataTitle: string;
+    deleteSavedDataBody: string;
     newGameTitle: string;
     newGameBody: string;
     removePlayerTitle: string;
@@ -100,6 +103,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       intro:
         'Set up players, record bids and tricks, and keep the table focused on the game.',
       resetGame: 'Reset game',
+      deleteSavedData: 'Delete saved data',
     },
     navigation: {
       setup: 'Setup',
@@ -175,6 +179,8 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
     confirmation: {
       resetGameTitle: 'Reset game?',
       resetGameBody: 'This clears the current game from this device.',
+      deleteSavedDataTitle: 'Delete saved data?',
+      deleteSavedDataBody: 'This removes the saved game from this device.',
       newGameTitle: 'Start a new game?',
       newGameBody: 'The unfinished game will be replaced.',
       removePlayerTitle: 'Remove player?',
@@ -195,6 +201,7 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
       intro:
         'Lägg till spelare, skriv in bud och stick, och håll fokus på spelet.',
       resetGame: 'Nollställ spel',
+      deleteSavedData: 'Ta bort sparade data',
     },
     navigation: {
       setup: 'Inställningar',
@@ -270,6 +277,8 @@ export const messages: Record<SupportedLanguage, MessageCatalog> = {
     confirmation: {
       resetGameTitle: 'Nollställa spelet?',
       resetGameBody: 'Detta tar bort det aktuella spelet från den här enheten.',
+      deleteSavedDataTitle: 'Ta bort sparade data?',
+      deleteSavedDataBody: 'Detta tar bort det sparade spelet från den här enheten.',
       newGameTitle: 'Starta ett nytt spel?',
       newGameBody: 'Det oavslutade spelet kommer att ersättas.',
       removePlayerTitle: 'Ta bort spelare?',

@@ -687,3 +687,70 @@ Notes:
 ## Next action
 
 Continue with Step 12 from `docs/development-plan.md` when implementation is requested.
+
+---
+
+### Step 12 — Add confirmation and reset flows
+
+Status: Implemented, pending local verification
+
+Executor:
+- ChatGPT zip workflow fallback, simulating architect, implementer, test engineer, reviewer, and documentation writer roles.
+
+Architect notes:
+- Affected areas: `src/components/ConfirmDialog.tsx`, setup player removal, App reset/new-game/delete-saved-data flows, localization copy, UI tests, and progress documentation.
+- Boundaries: no Step 13 responsive-layout polish, PWA manifest, accessibility pass, or end-to-end flow work was implemented.
+- Risk: full React test and build verification still requires installing dependencies locally because the generated package excludes `node_modules/`.
+
+Changed files:
+- `src/components/ConfirmDialog.tsx`
+- `src/components/SetupScreen.tsx`
+- `src/__tests__/ConfirmDialog.test.tsx`
+- `src/__tests__/SetupScreen.test.tsx`
+- `src/__tests__/App.test.tsx`
+- `src/App.tsx`
+- `src/App.css`
+- `src/localization/messages.ts`
+- `docs/development-plan.md`
+- `docs/active-work.md`
+- `docs/agent-progress.md`
+
+Implementation summary:
+- Added a reusable confirmation dialog component with explicit cancel and confirm actions.
+- Replaced browser confirmation calls with in-app confirmation state for new-game replacement, reset-game, and delete-saved-data flows.
+- Added a delete-saved-data action that removes saved local game data only after confirmation.
+- Added remove-player confirmation during setup before a player is deleted from the setup list.
+- Added/updated UI tests for confirmation dialog behavior, setup player removal confirmation, and reset confirmation in the App shell.
+
+Verification:
+- Attempted `npm test -- ConfirmDialog SetupScreen App`.
+  - Result: failed because `vitest` was not available as an installed executable in the packaged environment (`sh: 1: vitest: Permission denied`).
+- Attempted a focused TypeScript check for the dialog and localization files:
+  ```bash
+  npx tsc --noEmit --target ES2020 --module ES2020 --moduleResolution bundler --jsx react-jsx --lib DOM,ES2020 src/components/ConfirmDialog.tsx src/localization/language.ts src/localization/messages.ts
+  ```
+  - Result: failed because React dependency type packages were not installed locally in the packaged environment (`react/jsx-runtime` missing).
+- Exact local verification commands:
+  ```bash
+  npm install
+  npm test -- ConfirmDialog SetupScreen App
+  npm run build
+  ```
+
+Review result:
+- Pass with notes.
+- The diff is scoped to Step 12 only.
+- No Step 13 responsive-layout work was implemented.
+- No MCP servers, plugins, external APIs, GitHub integrations, CI, or deployment integrations were added.
+
+Result:
+- Step 12 implementation files are present.
+- Local verification remains pending until dependencies are installed and the listed commands are run locally.
+
+Notes:
+- `node_modules/` is intentionally excluded from the returned zip by the `.gitignore` convention and package workflow.
+- The next incomplete step is Step 13 — Add responsive layouts.
+
+## Next action
+
+Continue with Step 13 from `docs/development-plan.md` when implementation is requested.
